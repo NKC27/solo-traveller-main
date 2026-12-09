@@ -4,13 +4,13 @@
 
 ![Solo Traveller Homepage](https://raw.githubusercontent.com/NKC27/solo-traveller-main/main/public/images/homepage.png)
 
-A full-stack travel community platform built with **Node.js, Express.js, Sequelize ORM and MySQL**.
+A full-stack travel community platform built with **Node.js, Express.js, Sequelize ORM and PostgreSQL**.
 
 Solo Traveller allows users to create accounts, discover trips, share experiences and interact with a community of travellers.
 
 ![Node](https://img.shields.io/badge/Node.js-24-green)
 ![Express](https://img.shields.io/badge/Express.js-framework-black)
-![MySQL](https://img.shields.io/badge/MySQL-database-blue)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-database-blue)
 ![Deployment](https://img.shields.io/badge/Deployed-Render-success)
 
 🚀 **Live Demo**
@@ -103,7 +103,7 @@ This project showcases my ability to:
 - Node.js
 - Express.js
 - Sequelize ORM
-- MySQL
+- PostgreSQL
 - bcrypt
 - Express Session
 - Connect Session Sequelize
@@ -111,7 +111,8 @@ This project showcases my ability to:
 ## Cloud & Deployment
 
 - Render - Application hosting
-- Railway - Managed MySQL database
+- Supabase - Managed PostgreSQL database
+- GitHub Actions - Scheduled keep-alive ping
 - GitHub - Version control
 
 ---
@@ -161,14 +162,14 @@ Views
  Sequelize ORM
         |
         v
-     MySQL Database
+   PostgreSQL Database
 ```
 
 ---
 
 # Database Design
 
-The application uses a relational MySQL database managed through Sequelize ORM.
+The application uses a relational PostgreSQL database managed through Sequelize ORM.
 
 Key concepts implemented:
 
@@ -199,7 +200,7 @@ Implemented:
 
 ### Database Deployment
 
-The local MySQL database was migrated to Railway MySQL.
+The local MySQL database was first migrated to Railway MySQL, then moved to managed PostgreSQL on Supabase. Because the data layer goes through Sequelize, the switch needed only a dialect change and SSL settings in `config/connection.js`.
 
 Challenges solved:
 
@@ -218,7 +219,7 @@ Frontend / Backend Hosting:
 
 Database:
 
-- Railway MySQL
+- Supabase PostgreSQL
 
 Production deployment required debugging:
 
@@ -230,11 +231,11 @@ Production deployment required debugging:
 ---
 
 # Developer Notes
-This project involved migrating an application from local development to production deployment, resolving database connectivity issues between Render and Railway, configuring environment variables, and debugging Sequelize connection problems.
+This project involved migrating an application from local development to production deployment, resolving database connectivity issues between Render and the hosted database, moving from MySQL to PostgreSQL, configuring environment variables, and debugging Sequelize connection problems.
 
 I revisited an existing full-stack application, analysed an unfamiliar codebase, resolved legacy configuration issues, migrated the application from local development to cloud deployment, configured external database connectivity, managed production environment variables, and deployed successfully using modern cloud infrastructure.
 
-I designed and worked with a relational data model using Sequelize ORM and MySQL, including authentication sessions and user-generated content.
+I designed and worked with a relational data model using Sequelize ORM (MySQL, later PostgreSQL), including authentication sessions and user-generated content.
 
 ---
 
@@ -286,7 +287,7 @@ To deploy successfully, I needed to:
 
 - Analyse existing database configuration
 - Replace local-only settings with environment-based configuration
-- Configure external MySQL connectivity
+- Configure external database connectivity (Railway MySQL, then Supabase PostgreSQL)
 - Debug Sequelize connection issues
 - Manage production secrets securely
 
