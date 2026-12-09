@@ -2,6 +2,12 @@ const { Model, DataTypes } = require("sequelize");
 const bcrypt = require("bcrypt");
 const sequelize = require("../config/connection");
 
+const withScheme = (link) => {
+  const trimmed = typeof link === "string" ? link.trim() : link;
+  if (!trimmed || /^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed)) return trimmed;
+  return `https://${trimmed}`;
+};
+
 class Trip extends Model {}
 
 Trip.init(
@@ -29,6 +35,11 @@ Trip.init(
       unique: true,
       validate: {
         isUrl: true,
+      },
+      // Store links with a scheme, so "www.example.com" isn't treated as a
+      // path on this site when it's used as a link.
+      set(value) {
+        this.setDataValue("trip_link", withScheme(value));
       },
     },
     img_src: {

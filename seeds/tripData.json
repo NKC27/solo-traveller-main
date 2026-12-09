@@ -2,19 +2,19 @@
   {
     "trip_name": "Barcelona",
     "company_id": 1,
-    "trip_link": "www.barcelona.com",
-    "trip_description": "Barcelona description"
+    "trip_link": "https://www.gap360.com/",
+    "trip_description": "A week of tapas crawls, Gaudí architecture and beach afternoons, with nights out in the Gothic Quarter."
   },
   {
     "trip_name": "Greece",
     "company_id": 2,
-    "trip_link": "www.greece.com",
-    "trip_description": "Greece description"
+    "trip_link": "https://www.topdeck.travel/",
+    "trip_description": "Island-hopping from Athens through the Cyclades, with ferry days, sunset swims and evenings in Santorini."
   },
   {
     "trip_name": "Australia",
     "company_id": 3,
-    "trip_link": "www.australia.com",
-    "trip_description": "Australia description"
+    "trip_link": "https://www.lapoint.com/",
+    "trip_description": "Surf lessons on the east coast, a few days in Sydney and a road trip north towards the Great Barrier Reef."
   }
 ]

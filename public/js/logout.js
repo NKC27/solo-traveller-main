@@ -13,4 +13,8 @@ const logout = async () => {
   }
 };
 
-document.querySelector("#logout").addEventListener("click", logout);
+// The logout button only exists when someone is logged in.
+const logoutButton = document.querySelector("#logout");
+if (logoutButton) {
+  logoutButton.addEventListener("click", logout);
+}
