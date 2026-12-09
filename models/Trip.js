@@ -36,8 +36,11 @@ Trip.init(
       validate: {
         isUrl: true,
       },
-      // Store links with a scheme, so "www.example.com" isn't treated as a
-      // path on this site when it's used as a link.
+      // Keep a scheme on links, so "www.example.com" isn't treated as a
+      // path on this site. The getter also covers rows saved before this.
+      get() {
+        return withScheme(this.getDataValue("trip_link"));
+      },
       set(value) {
         this.setDataValue("trip_link", withScheme(value));
       },
