@@ -1,0 +1,31 @@
+# Keeps the live demo awake.
+# Supabase pauses free databases after 7 days without activity, so this
+# visits /homepage (which reads from the database) every 3 days.
+# A failed run means the site is down, and GitHub emails the repo owner.
+name: Keep alive
+
+on:
+  schedule:
+    - cron: "17 6 */3 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Visit the live site
+        env:
+          SITE_URL: https://solo-traveller-main.onrender.com/homepage
+        run: |
+          # Render's free plan can take a minute to wake, so retry a few times.
+          for attempt in 1 2 3 4 5; do
+            status=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 90 "$SITE_URL" || true)
+            echo "Attempt $attempt: HTTP $status"
+            if [ "$status" = "200" ]; then exit 0; fi
+            sleep 30
+          done
+          echo "::error::$SITE_URL did not return 200"
+          exit 1
